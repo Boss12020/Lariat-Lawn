@@ -4,19 +4,19 @@
     <g id="rope-back"><path d="M20 70A40 13 0 0 1 100 70"/></g>
     <g id="rope-front"><path d="M100 70A40 13 0 0 1 20 70"/><path d="M100 70c7 5 8 15 1 24"/></g>
   </defs>
-  <circle cx="60" cy="60" r="58" fill="#1f4d36"/>
-  <circle cx="60" cy="60" r="52" fill="none" stroke="#d4a94f" stroke-width="1.5" opacity=".4"/>
+  <circle cx="60" cy="60" r="58" fill="#1b6b3a"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#f2b632" stroke-width="1.5" opacity=".55"/>
   <g transform="translate(0 -3) rotate(-10 60 70)" fill="none">
-    <use href="#rope-back" stroke="#d4a94f" stroke-width="6"/>
-    <use href="#rope-back" stroke="#a37a2c" stroke-width="6" stroke-dasharray="2 4"/>
+    <use href="#rope-back" stroke="#f2b632" stroke-width="6"/>
+    <use href="#rope-back" stroke="#c4870f" stroke-width="6" stroke-dasharray="2 4"/>
   </g>
   <!-- leaf -->
-  <path transform="translate(0 -3)" d="M60 24c-14 14-21 27-21 37a21 21 0 0 0 42 0c0-10-7-23-21-37z" fill="#3f8a5f"/>
-  <path transform="translate(0 -3)" d="M60 24c-14 14-21 27-21 37a21 21 0 0 0 21 21z" fill="#55a676"/>
-  <path transform="translate(0 -3)" d="M60 40v48M60 58l-9-8M60 69l10-9" stroke="#1f4d36" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <path transform="translate(0 -3)" d="M60 24c-14 14-21 27-21 37a21 21 0 0 0 42 0c0-10-7-23-21-37z" fill="#57b847"/>
+  <path transform="translate(0 -3)" d="M60 24c-14 14-21 27-21 37a21 21 0 0 0 21 21z" fill="#7fd15f"/>
+  <path transform="translate(0 -3)" d="M60 40v48M60 58l-9-8M60 69l10-9" stroke="#1b6b3a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
   <g transform="translate(0 -3) rotate(-10 60 70)" fill="none">
-    <use href="#rope-front" stroke="#d4a94f" stroke-width="6" stroke-linecap="round"/>
-    <use href="#rope-front" stroke="#a37a2c" stroke-width="6" stroke-dasharray="2 4"/>
-    <ellipse cx="100" cy="70" rx="5.5" ry="4.5" fill="#e6c378" stroke="#a37a2c" stroke-width="1.8"/>
+    <use href="#rope-front" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/>
+    <use href="#rope-front" stroke="#c4870f" stroke-width="6" stroke-dasharray="2 4"/>
+    <ellipse cx="100" cy="70" rx="5.5" ry="4.5" fill="#ffd66e" stroke="#c4870f" stroke-width="1.8"/>
   </g>
 </svg>
