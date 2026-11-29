@@ -5,14 +5,31 @@
   document.documentElement.classList.add('js');
 
   /*
-   * CUSTOMER REVIEWS
-   * Add each real Google review as an object below and the site renders a
-   * formatted 5-star card for it automatically. Example shape:
-   *   { name: 'Customer Name', meta: 'Commerce Township', text: 'Review text.' }
-   * While this list is empty, the Reviews section shows the 5.0 Google
-   * rating badge and the "Read Our Google Reviews" button only.
+   * CUSTOMER REVIEWS (from Google)
+   * Each entry renders as a 5-star card. To add one, copy a line and edit it:
+   *   { name: 'Customer Name', meta: 'Service', text: 'Review text.' }
+   * The first INITIAL_REVIEWS show right away; the rest appear with "Show More Reviews".
    */
-  var REVIEWS = [];
+  var REVIEWS = [
+    { name: 'Ron Dooley', meta: 'Mowing, Landscaping & Plowing', text: 'I use Lariat for my lawn mowing, landscaping and winter plowing services. Matthew is extremely reliable & does great work. Highly recommend.' },
+    { name: 'Ryan Christopher', meta: 'Fall Cleanup', text: 'Matthew did a fantastic job on my entire property for our fall cleanup! We have a massive amount of leaves to cleanup yearly and he came in one day and did what takes me a month.' },
+    { name: 'Nicole M', meta: 'Commercial Snow Plowing', text: 'Matthew plowed snow for us at our business. He was on time for our initial meet and greet, he was open minded for the specific job we needed done and never once let us down.' },
+    { name: 'Saint Roof', meta: 'Fall Cleanup & Leaf Removal', text: 'Matt and Lariat did a great job with our fall cleanup/leaf removal. Communication is perfect, fair pricing, and punctual! Thanks Matt!' },
+    { name: 'Raven Sadler', meta: 'Landscaping', text: 'When I say quality is not just about the work they do but also their customer service, I mean it! The communication is outstanding. The work is astounding. I couldn\u2019t ask for a better company to take care of my landscape needs.' },
+    { name: 'Becky McQueen', meta: 'Landscaping', text: 'Highly recommend this company! They are extremely responsive, well priced and did an amazing job on our landscaping! It was not an easy task and they nailed it. Price was very reasonable as well! Thank you for all you do!' },
+    { name: 'Jarod DuVan', meta: 'Front Yard Redesign', text: 'Matthew was reasonable and meticulous with everything we went forward with in our plan to redesign our front yard landscaping. Couldn\u2019t be happier with the work and so glad we chose Lariat!' },
+    { name: 'D Litwin', meta: 'Lawn Mowing', text: 'Matthew conscientious, professional and personable \u2014 three things you want in someone that you\u2019re doing business with. First cut of the season and my yard looks amazing and it was looking pretty sad from all the leaves of the Fall and the heavy winds. I would not hesitate to recommend Matthew and his lawn and landscaping company.' },
+    { name: 'Deborah Doyle', meta: 'Lawn Care', text: 'The Lariat team always showed up on time and did a meticulous job on my lawn. I\u2019m happy to be their customer.' },
+    { name: 'Russell Courville', meta: 'Garden Landscaping', text: 'Landscaping of garden was exceptional. The crews including yourself are extremely courteous and knowledgeable.' },
+    { name: 'Amanda Vanfleteren', meta: 'Fall Cleanup', text: 'We hired Lariat Lawn for a last minute fall cleanup. He was able to schedule us promptly and did a fantastic job at a very fair price. Would definitely recommend!' },
+    { name: 'Tom Susalla', meta: 'Landscaping', text: 'Great Co.! Would highly recommend Lariat Lawn and Landscape for any of your landscape needs. You won\u2019t be disappointed!' },
+    { name: 'C. London', meta: 'Google Review', text: 'Love Matthew\u2019s work! Very trusting, professional and kind :)' },
+    { name: 'Tammy Miller', meta: 'Yard Maintenance', text: 'Amazing job! Quick and efficient! I would recommend Lariat to anyone needing yard maintenance.' },
+    { name: 'Lorri', meta: 'Google Review', text: 'Responsible, respectful and reliable. Excellent company!' },
+    { name: 'Tjader Gerdom', meta: 'Google Review', text: 'These guys do great work and are on schedule.' },
+    { name: 'Stacy Rovin', meta: 'Google Review', text: 'Very responsive to requests, dependable and responsible.' }
+  ];
+  var INITIAL_REVIEWS = 6;
 
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,7 +46,7 @@
 
   if (grid && REVIEWS.length) {
     REVIEWS.forEach(function (r, i) {
-      var card = el('figure', 'review-card reveal');
+      var card = el('figure', 'review-card reveal' + (i >= INITIAL_REVIEWS ? ' review-extra' : ''));
       card.style.setProperty('--d', (i % 3) * 0.1 + 's');
 
       var top = el('div', 'review-top');
@@ -55,6 +72,20 @@
       card.appendChild(author);
       grid.appendChild(card);
     });
+  }
+
+  var moreBtn = document.getElementById('more-reviews');
+  if (moreBtn) {
+    if (REVIEWS.length > INITIAL_REVIEWS) {
+      moreBtn.hidden = false;
+      moreBtn.textContent = 'Show ' + (REVIEWS.length - INITIAL_REVIEWS) + ' More Reviews';
+      moreBtn.addEventListener('click', function () {
+        var extras = grid.querySelectorAll('.review-extra');
+        extras.forEach(function (c) { c.classList.remove('review-extra'); c.classList.add('visible'); });
+        moreBtn.hidden = true;
+        if (extras[0]) { extras[0].setAttribute('tabindex', '-1'); extras[0].focus({ preventScroll: true }); }
+      });
+    }
   }
 
   /* ---------- Sticky header shadow + mobile CTA ---------- */
